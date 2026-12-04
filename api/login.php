@@ -6,7 +6,7 @@ require_once '../config/jwt_helper.php';
 
 // $dados = json_decode(file_get_contents("php://input"), true);
 
-// Ative a exibição de erros para testes se necessário
+// Ative a exibição de erros para teste se necessário
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
