@@ -47,7 +47,7 @@ require_once '../config/auth.php';
         <div class="form-grid">
             <div class="form-control">
                 <label for="id_equip">Código ID Único</label>
-                <input type="number" id="id_equip" required readonly data-proximo-id-api="../api/equipamentos.php" data-proximo-id-campo="id_equip">
+                <input type="number" id="id_equip" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=equipamentos" data-proximo-id-campo="id_equip">
             </div>
             <div class="form-control">
                 <label for="bmp">Número de BMP (Patrimônio)</label>
@@ -132,7 +132,7 @@ require_once '../config/auth.php';
         <form id="formNovaCategoria">
             <div class="form-control">
                 <label for="nova_id_categoria">Código ID</label>
-                <input type="number" id="nova_id_categoria" required readonly data-proximo-id-api="../api/categorias.php" data-proximo-id-campo="id_categoria">
+                <input type="number" id="nova_id_categoria" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=categorias" data-proximo-id-campo="id_categoria">
             </div>
             <div class="form-control">
                 <label for="novo_nome_cat">Nome da categoria</label>
@@ -156,7 +156,7 @@ require_once '../config/auth.php';
         <form id="formNovoFornecedor">
             <div class="form-control">
                 <label for="novo_id_fornecedor">Código ID</label>
-                <input type="number" id="novo_id_fornecedor" required readonly data-proximo-id-api="../api/fornecedores.php" data-proximo-id-campo="id_fornecedor">
+                <input type="number" id="novo_id_fornecedor" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=fornecedores" data-proximo-id-campo="id_fornecedor">
             </div>
             <div class="form-control">
                 <label for="novo_nome_fornecedor">Nome do fornecedor</label>

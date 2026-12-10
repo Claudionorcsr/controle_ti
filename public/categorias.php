@@ -42,7 +42,7 @@
         <div class="form-grid">
             <div class="form-control" style="flex: 1;">
                 <label for="id_categoria">Código ID</label>
-                <input type="number" id="id_categoria" required readonly data-proximo-id-api="../api/categorias.php" data-proximo-id-campo="id_categoria">
+                <input type="number" id="id_categoria" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=categorias" data-proximo-id-campo="id_categoria">
             </div>
             <div class="form-control" style="flex: 3;">
                 <label for="nome_cat">Nome da Categoria</label>

@@ -42,7 +42,7 @@
         <div class="form-grid">
             <div class="form-control">
                 <label for="id_om">Código ID da OM</label>
-                <input type="number" id="id_om" required readonly data-proximo-id-api="../api/oms.php" data-proximo-id-campo="id_om">
+                <input type="number" id="id_om" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=oms" data-proximo-id-campo="id_om">
             </div>
             <div class="form-control">
                 <label for="nome">Nome da OM</label>

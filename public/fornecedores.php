@@ -52,7 +52,7 @@
     <form id="formFornecedor" class="form-group">
         <div class="form-control" style="flex: 1;">
             <label for="id_fornecedor">ID do Fornecedor</label>
-            <input type="number" id="id_fornecedor" required readonly data-proximo-id-api="../api/fornecedores.php" data-proximo-id-campo="id_fornecedor">
+            <input type="number" id="id_fornecedor" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=fornecedores" data-proximo-id-campo="id_fornecedor">
         </div>
         <div class="form-control" style="flex: 3;">
             <label for="nome_fornecedor">Nome do Fornecedor</label>

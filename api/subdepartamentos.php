@@ -8,6 +8,7 @@ header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers
 
 require_once '../config/conexao.php';
 require_once '../config/jwt_helper.php';
+require_once '../config/api_errors.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 exigir_acesso_api('subdepartamentos', $method);
@@ -23,8 +24,7 @@ switch ($method) {
             $stmt = $pdo_ti->query($sql);
             echo json_encode($stmt->fetchAll());
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => $e->getMessage()]);
+            responder_erro_api($e, 'API subdepartamentos GET', 'Não foi possível carregar os subdepartamentos.');
         }
         break;
 
@@ -51,8 +51,7 @@ switch ($method) {
             http_response_code(201);
             echo json_encode(["mensagem" => "SubDepartamento cadastrado com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao salvar subdepartamento: " . $e->getMessage()]);
+            responder_erro_api($e, 'API subdepartamentos POST', 'Não foi possível salvar o subdepartamento.');
         }
         break;
 		
@@ -80,8 +79,7 @@ switch ($method) {
             http_response_code(200);
             echo json_encode(["mensagem" => "SubDepartamento atualizado com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao atualizar: " . $e->getMessage()]);
+            responder_erro_api($e, 'API subdepartamentos PUT', 'Não foi possível atualizar o subdepartamento.');
         }
         break;
 

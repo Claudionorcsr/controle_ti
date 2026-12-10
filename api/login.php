@@ -1,23 +1,52 @@
 <?php
+ini_set('display_errors', '0');
+error_reporting(E_ALL);
+
 require_once '../config/auth.php';
 
 require_once '../config/conexao.php';
 require_once '../config/jwt_helper.php';
 
-// $dados = json_decode(file_get_contents("php://input"), true);
+$MAX_TENTATIVAS_LOGIN = 3;
+$TEMPO_BLOQUEIO_LOGIN = 15 * 60;
 
-// Ative a exibição de erros para teste se necessário
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+if (!isset($_SESSION['login_tentativas']) || !is_numeric($_SESSION['login_tentativas'])) {
+    $_SESSION['login_tentativas'] = 0;
+}
+if (!isset($_SESSION['login_bloqueado_ate'])) {
+    $_SESSION['login_bloqueado_ate'] = null;
+}
+
+if ($_SESSION['login_bloqueado_ate'] !== null
+    && (int) $_SESSION['login_bloqueado_ate'] <= time()
+) {
+    $_SESSION['login_tentativas'] = 0;
+    $_SESSION['login_bloqueado_ate'] = null;
+}
+
+if (!isset($_SESSION['login_csrf']) || !is_string($_SESSION['login_csrf'])) {
+    $_SESSION['login_csrf'] = bin2hex(random_bytes(32));
+}
+$loginCsrf = $_SESSION['login_csrf'];
+
+$bloqueado = $_SESSION['login_bloqueado_ate'] !== null
+    && (int) $_SESSION['login_bloqueado_ate'] > time();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $saram = trim($_POST['saram']);
-    $password = trim($_POST['password']);
+    $csrfInformado = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
 
-    if (empty($saram) || empty($password)) {
-        $erro = "Por favor, preencha todos os campos.";
+    if (!hash_equals($loginCsrf, $csrfInformado)) {
+        $erro = "Sua sessão expirou ou a requisição não é válida. Atualize a página e tente novamente.";
+    } elseif ($bloqueado) {
+        $erro = "Muitas tentativas incorretas. Aguarde antes de tentar novamente.";
     } else {
-        try {
+        $saram = trim($_POST['saram'] ?? '');
+        $password = trim($_POST['password'] ?? '');
+
+        if (empty($saram) || empty($password)) {
+            $erro = "Por favor, preencha todos os campos.";
+        } else {
+            try {
             // ETAPA 1: Autenticação no banco "efetivo"
             $stmt = $pdo_efetivo->prepare("SELECT id, password, saram FROM users WHERE saram = :saram LIMIT 1");
             $stmt->execute([':saram' => $saram]);
@@ -54,6 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $_SESSION['usuario_nome'] = $user_ti_data['nome_guerra'];
                         $_SESSION['usuario_permissao'] = $user_ti_data['permissao'];
                         $_SESSION['usuario_perfil'] = $perfil;
+                        $_SESSION['login_tentativas'] = 0;
+                        $_SESSION['login_bloqueado_ate'] = null;
+                        $_SESSION['login_csrf'] = bin2hex(random_bytes(32));
 
                         try {
                             registrar_log_sistema(
@@ -81,14 +113,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erro = "SARAM ou Senha incorretos.";
             }
 
-        } catch (PDOException $e) {
-            error_log('Falha durante a autenticação: ' . $e->getMessage());
-            $erro = "Não foi possível concluir o acesso. Tente novamente mais tarde.";
+            } catch (PDOException $e) {
+                error_log('Falha durante a autenticação: ' . $e->getMessage());
+                $erro = "Não foi possível concluir o acesso. Tente novamente mais tarde.";
+            }
         }
     }
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($erro)) {
+    $tentativaInvalida = isset($csrfInformado)
+        && hash_equals($loginCsrf, $csrfInformado)
+        && !$bloqueado;
+
+    if ($tentativaInvalida) {
+        $_SESSION['login_tentativas'] = (int) $_SESSION['login_tentativas'] + 1;
+
+        if ((int) $_SESSION['login_tentativas'] >= $MAX_TENTATIVAS_LOGIN) {
+            $_SESSION['login_bloqueado_ate'] = time() + $TEMPO_BLOQUEIO_LOGIN;
+            $bloqueado = true;
+            $erro = "Muitas tentativas incorretas. Aguarde 15 minutos antes de tentar novamente.";
+        }
+    }
+
     try {
         registrar_log_sistema(
             $pdo_ti,
@@ -273,6 +320,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($erro)) {
         .submit-button:hover { background: #12577f; }
         .submit-button:active { transform: translateY(1px); }
         .submit-button:focus-visible { outline: 3px solid #8cc9ec; outline-offset: 3px; }
+        .submit-button:disabled {
+            background: #8290a2;
+            cursor: not-allowed;
+        }
 
         .security-note {
             margin: 22px 0 0;
@@ -307,6 +358,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($erro)) {
         <?php endif; ?>
 
         <form action="" method="POST">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($loginCsrf, ENT_QUOTES, 'UTF-8'); ?>">
             <div class="field">
                 <label for="saram">SARAM</label>
                 <input
@@ -337,7 +389,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($erro)) {
                 </div>
             </div>
 
-            <button class="submit-button" type="submit">Entrar</button>
+            <button class="submit-button" type="submit" <?php echo $bloqueado ? 'disabled' : ''; ?>>
+                <?php echo $bloqueado ? 'Acesso temporariamente bloqueado' : 'Entrar'; ?>
+            </button>
         </form>
 
         <p class="security-note">Acesso restrito a usuários autorizados.</p>

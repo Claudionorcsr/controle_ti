@@ -40,7 +40,7 @@
         <div class="form-grid">
             <div class="form-control">
                 <label for="id_historico">Nº Registro (ID)</label>
-                <input type="number" id="id_historico" required readonly data-proximo-id-api="../api/historicos.php" data-proximo-id-campo="id_historico">
+                <input type="number" id="id_historico" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=historicos" data-proximo-id-campo="id_historico">
             </div>
             <div class="form-control">
                 <label for="id_equipamento">Equipamento alvo</label>
@@ -165,16 +165,35 @@
 
             dados.forEach(h => {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${h.id_historico}</td>
-                    <td><b>${h.bmp}</b></td>
-                    <td>${h.sn}</td>
-                    <td><span class="badge" style="background:#f2f4f4; color:#7f8c8d;">${h.status_ant || '-'}</span></td>
-                    <td><span class="badge status-badge">${h.status_novo}</span></td>
-                    <td>${formatarTimestamp(h.data_alter)}</td>
-                    <td>${h.motivo_alter || '-'}</td>
-                    <td><b>${h.nome}</b></td>
-                `;
+                const valores = [
+                    h.id_historico,
+                    h.bmp || '-',
+                    h.sn || '-',
+                    h.status_ant || '-',
+                    h.status_novo || '-',
+                    formatarTimestamp(h.data_alter),
+                    h.motivo_alter || '-',
+                    h.nome || '-'
+                ];
+
+                valores.forEach((valor, indice) => {
+                    const celula = document.createElement('td');
+                    let conteudo = document.createElement('span');
+
+                    if (indice === 1 || indice === 7) {
+                        conteudo = document.createElement('b');
+                    } else if (indice === 3 || indice === 4) {
+                        conteudo.className = indice === 4 ? 'badge status-badge' : 'badge';
+                        if (indice === 3) {
+                            conteudo.style.backgroundColor = '#f2f4f4';
+                            conteudo.style.color = '#7f8c8d';
+                        }
+                    }
+
+                    conteudo.textContent = valor === null || valor === undefined ? '-' : String(valor);
+                    celula.appendChild(conteudo);
+                    tr.appendChild(celula);
+                });
                 tbody.appendChild(tr);
             });
         } catch (erro) { exibirMensagem('Erro ao carregar log de auditoria.', 'danger'); }

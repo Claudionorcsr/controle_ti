@@ -7,6 +7,7 @@ header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers
 
 require_once '../config/conexao.php';
 require_once '../config/jwt_helper.php';
+require_once '../config/api_errors.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 exigir_acesso_api('usuarios', $method);
@@ -42,8 +43,7 @@ switch ($method) {
             $stmt = $pdo_ti->query($sql);
             echo json_encode($stmt->fetchAll());
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => $e->getMessage()]);
+            responder_erro_api($e, 'API usuários GET', 'Não foi possível carregar os usuários.');
         }
         break;
 
@@ -71,8 +71,7 @@ switch ($method) {
             http_response_code(201);
             echo json_encode(["mensagem" => "Usuário cadastrado com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao salvar usuário: " . $e->getMessage()]);
+            responder_erro_api($e, 'API usuários POST', 'Não foi possível salvar o usuário.');
         }
         break;
 		
@@ -100,8 +99,7 @@ switch ($method) {
             http_response_code(200);
             echo json_encode(["mensagem" => "Usuário atualizado com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao atualizar: " . $e->getMessage()]);
+            responder_erro_api($e, 'API usuários PUT', 'Não foi possível atualizar o usuário.');
         }
         break;
 

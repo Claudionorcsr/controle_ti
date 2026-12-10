@@ -42,7 +42,7 @@
         <div class="form-grid">
             <div class="form-control" style="flex: 1;">
                 <label for="id_regional">Código ID</label>
-                <input type="number" id="id_regional" required readonly data-proximo-id-api="../api/regionais.php" data-proximo-id-campo="id_regional">
+                <input type="number" id="id_regional" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=regionais" data-proximo-id-campo="id_regional">
             </div>
             <div class="form-control" style="flex: 3;">
                 <label for="nome">Nome da Regional</label>
