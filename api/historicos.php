@@ -7,6 +7,7 @@ header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers
 
 require_once '../config/conexao.php';
 require_once '../config/jwt_helper.php';
+require_once '../config/api_errors.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 exigir_acesso_api('historicos', $method);
@@ -23,8 +24,7 @@ switch ($method) {
             $stmt = $pdo_ti->query($sql);
             echo json_encode($stmt->fetchAll());
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => $e->getMessage()]);
+            responder_erro_api($e, 'API históricos GET', 'Não foi possível carregar o histórico.');
         }
         break;
 
@@ -54,8 +54,7 @@ switch ($method) {
             http_response_code(201);
             echo json_encode(["mensagem" => "Alteração de status registrada com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao salvar histórico: " . $e->getMessage()]);
+            responder_erro_api($e, 'API históricos POST', 'Não foi possível salvar o histórico.');
         }
         break;
 

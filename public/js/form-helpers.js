@@ -35,18 +35,20 @@ async function carregarProximoId(campo) {
     campo.style.cursor = 'not-allowed';
 
     try {
-        const resposta = await fetch(campo.dataset.proximoIdApi);
+        const resposta = await fetch(campo.dataset.proximoIdApi, { cache: 'no-store' });
         const registros = await resposta.json();
-        if (!resposta.ok || !Array.isArray(registros)) {
-            throw new Error('A API não retornou uma lista válida.');
+        if (!resposta.ok || !Array.isArray(registros) || registros.length === 0) {
+            throw new Error('A API não retornou um código válido.');
         }
 
-        const ids = registros
-            .map((registro) => Number(registro[campo.dataset.proximoIdCampo]))
-            .filter((id) => Number.isSafeInteger(id) && id >= 0);
-        const maiorId = ids.reduce((maior, id) => Math.max(maior, id), 0);
-        campo.value = String(maiorId + 1);
+        const id = Number(registros[0][campo.dataset.proximoIdCampo]);
+        if (!Number.isSafeInteger(id) || id < 1) {
+            throw new Error('A API retornou um código inválido.');
+        }
+
+        campo.value = String(id);
         campo.removeAttribute('aria-invalid');
+        campo.parentElement.querySelectorAll('.erro-proximo-id').forEach((aviso) => aviso.remove());
     } catch (erro) {
         campo.value = '';
         campo.setAttribute('aria-invalid', 'true');
@@ -62,6 +64,10 @@ async function carregarProximoId(campo) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    if (document.body.classList.contains('somente-leitura')) {
+        return;
+    }
+
     document.querySelectorAll('[data-proximo-id-api][data-proximo-id-campo]').forEach((campo) => {
         carregarProximoId(campo);
     });

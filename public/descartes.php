@@ -38,7 +38,7 @@
         <div class="form-grid">
             <div class="form-control">
                 <label for="id_descarte">Nº Termo Descarte (ID)</label>
-                <input type="number" id="id_descarte" required readonly data-proximo-id-api="../api/descartes.php" data-proximo-id-campo="id_descarte">
+                <input type="number" id="id_descarte" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=descartes" data-proximo-id-campo="id_descarte">
             </div>
             <div class="form-control">
                 <label for="id_equipamento">Equipamento a Descartar</label>
@@ -144,16 +144,32 @@
 
             dados.forEach(d => {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${d.id_descarte}</td>
-                    <td><b>${d.bmp}</b></td>
-                    <td>${d.sn}</td>
-                    <td>${formatarData(d.data_descarte)}</td>
-                    <td><span style="color:#c0392b; font-weight:600;">${d.tipo_descarte || '-'}</span></td>
-                    <td>${d.sanitizacao || '-'}</td>
-                    <td>${d.destino_descarte || '-'}</td>
-                    <td><b>${d.documento || '-'}</b></td>
-                `;
+                const valores = [
+                    d.id_descarte,
+                    d.bmp || '-',
+                    d.sn || '-',
+                    formatarData(d.data_descarte),
+                    d.tipo_descarte || '-',
+                    d.sanitizacao || '-',
+                    d.destino_descarte || '-',
+                    d.documento || '-'
+                ];
+
+                valores.forEach((valor, indice) => {
+                    const celula = document.createElement('td');
+                    let conteudo = document.createElement('span');
+
+                    if (indice === 1 || indice === 7) {
+                        conteudo = document.createElement('b');
+                    } else if (indice === 4) {
+                        conteudo.style.color = '#c0392b';
+                        conteudo.style.fontWeight = '600';
+                    }
+
+                    conteudo.textContent = valor === null || valor === undefined ? '-' : String(valor);
+                    celula.appendChild(conteudo);
+                    tr.appendChild(celula);
+                });
                 tbody.appendChild(tr);
             });
         } catch (erro) { exibirMensagem('Erro ao carregar log de descartes.', 'danger'); }

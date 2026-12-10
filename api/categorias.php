@@ -8,6 +8,7 @@ header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers
 
 require_once '../config/conexao.php';
 require_once '../config/jwt_helper.php';
+require_once '../config/api_errors.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 exigir_acesso_api('categorias', $method);
@@ -18,8 +19,7 @@ switch ($method) {
             $stmt = $pdo_ti->query("SELECT id_categoria, nome_cat, descricao_cat FROM Categoria ORDER BY id_categoria DESC");
             echo json_encode($stmt->fetchAll());
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => $e->getMessage()]);
+            responder_erro_api($e, 'API categorias GET', 'Não foi possível carregar as categorias.');
         }
         break;
 
@@ -44,8 +44,7 @@ switch ($method) {
             http_response_code(201);
             echo json_encode(["mensagem" => "Categoria cadastrada com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao salvar categoria: " . $e->getMessage()]);
+            responder_erro_api($e, 'API categorias POST', 'Não foi possível salvar a categoria.');
         }
         break;
 		
@@ -70,8 +69,7 @@ switch ($method) {
             http_response_code(200);
             echo json_encode(["mensagem" => "Categoria atualizado com sucesso!"]);
         } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Erro ao atualizar: " . $e->getMessage()]);
+            responder_erro_api($e, 'API categorias PUT', 'Não foi possível atualizar a categoria.');
         }
         break;
 

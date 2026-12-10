@@ -40,7 +40,7 @@
         <div class="form-grid">
             <div class="form-control" style="flex: 1;">
                 <label for="id_permissao">Código Nível (ID)</label>
-                <input type="number" id="id_permissao" required readonly data-proximo-id-api="../api/permissoes.php" data-proximo-id-campo="id_permissao">
+                <input type="number" id="id_permissao" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=permissoes" data-proximo-id-campo="id_permissao">
             </div>
             <div class="form-control" style="flex: 3;">
                 <label for="permissao">Nome do Perfil</label>

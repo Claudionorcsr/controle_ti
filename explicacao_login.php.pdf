@@ -1,0 +1,1020 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1861 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+(EXPLICACAO DO ARQUIVO login.php) Tj
+T*
+(Sistema de Ativos - Gestao de equipamentos de TI) Tj
+T*
+() Tj
+T*
+(ARQUIVO ANALISADO) Tj
+T*
+(C:\\xampp\\htdocs\\equipamento_ti\\api\\login.php) Tj
+T*
+() Tj
+T*
+(Arquivos relacionados:) Tj
+T*
+(- config\\conexao.php) Tj
+T*
+(- config\\auth.php) Tj
+T*
+(- config\\jwt_helper.php) Tj
+T*
+(- config\\auditoria.php) Tj
+T*
+(- api\\logout.php) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(1. FINALIDADE) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(O login.php atende a duas responsabilidades:) Tj
+T*
+() Tj
+T*
+(1. Receber SARAM e senha por POST.) Tj
+T*
+(2. Exibir a pagina de autenticacao em HTML.) Tj
+T*
+() Tj
+T*
+(Antes de renderizar o formulario, o arquivo inicia o processo PHP,) Tj
+T*
+(prepara as conexoes e pode autenticar o usuario. Em caso de sucesso,) Tj
+T*
+(cria uma sessao PHP e redireciona para public/equipamentos.php.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(2. INICIALIZACAO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(ini_set\('display_errors', '0'\);) Tj
+T*
+(error_reporting\(E_ALL\);) Tj
+T*
+() Tj
+T*
+(As linhas acima impedem que mensagens tecnicas sejam mostradas ao) Tj
+T*
+(usuario no navegador. Os erros continuam sendo registrados pelo) Tj
+T*
+(log da aplicacao por meio de error_log.) Tj
+T*
+() Tj
+T*
+(Depois, o arquivo importa quatro configuracoes:) Tj
+T*
+() Tj
+T*
+(require_once '../config/auth.php';) Tj
+T*
+(require_once '../config/conexao.php';) Tj
+T*
+(require_once '../config/jwt_helper.php';) Tj
+T*
+() Tj
+T*
+(- auth.php inicia a sessao e controla acesso/perfis.) Tj
+T*
+(- conexao.php cria os dois objetos PDO.) Tj
+T*
+(- jwt_helper.php oferece funcoes JWT, mas nao e usado no fluxo atual.) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 1 de 9) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1711 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+() Tj
+T*
+(Observacao: nao existe criacao ou validacao de JWT dentro da parte) Tj
+T*
+(principal do login.php. A aplicacao atual usa sessao PHP.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(3. CONEXAO COM OS BANCOS) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(conexao.php cria duas conexoes PDO:) Tj
+T*
+() Tj
+T*
+(Banco efetivo:) Tj
+T*
+(- endereco: localhost) Tj
+T*
+(- banco: efetivo) Tj
+T*
+(- usuario: root) Tj
+T*
+(- objeto: $pdo_efetivo) Tj
+T*
+() Tj
+T*
+(Banco do sistema de equipamentos:) Tj
+T*
+(- endereco: localhost) Tj
+T*
+(- banco: controle_ti) Tj
+T*
+(- usuario: root) Tj
+T*
+(- objeto: $pdo_ti) Tj
+T*
+() Tj
+T*
+(Ambas usam PDO::ERRMODE_EXCEPTION, PDO::FETCH_ASSOC e prepared) Tj
+T*
+(statements desabilitados em modo emulacao. Isso permite tratar erros) Tj
+T*
+(como excecoes e evita montar SQL diretamente com os dados digitados.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(4. RECEBIMENTO DO FORMULARIO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(if \($_SERVER['REQUEST_METHOD'] === 'POST'\) {) Tj
+T*
+() Tj
+T*
+(O formulario envia os campos:) Tj
+T*
+(- name="saram") Tj
+T*
+(- name="password") Tj
+T*
+() Tj
+T*
+(O PHP le os valores com $_POST e aplica trim:) Tj
+T*
+() Tj
+T*
+($saram = trim\($_POST['saram']\);) Tj
+T*
+($password = trim\($_POST['password']\);) Tj
+T*
+() Tj
+T*
+(O trim remove espacos no inicio e no final. O codigo verifica com) Tj
+T*
+(empty\(\) se um dos dois campos esta vazio.) Tj
+T*
+() Tj
+T*
+(Para campo vazio, a mensagem exibida e:) Tj
+T*
+("Por favor, preencha todos os campos.") Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 2 de 9) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1674 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+() Tj
+T*
+(==================================================) Tj
+T*
+(5. ETAPA 1: AUTENTICACAO NO BANCO EFETIVO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(if \(empty\($saram\) || empty\($password\)\) {) Tj
+T*
+(    $erro = "...";) Tj
+T*
+(} else {) Tj
+T*
+(    try {) Tj
+T*
+(        // consulta) Tj
+T*
+(    } catch \(PDOException $e\) {) Tj
+T*
+(        // tratamento) Tj
+T*
+(    }) Tj
+T*
+(}) Tj
+T*
+() Tj
+T*
+(A consulta usa o SARAM como identificador:) Tj
+T*
+() Tj
+T*
+(SELECT id, password, saram) Tj
+T*
+(FROM users) Tj
+T*
+(WHERE saram = :saram) Tj
+T*
+(LIMIT 1) Tj
+T*
+() Tj
+T*
+(O marcador :saram e enviado separadamente pelo execute:) Tj
+T*
+() Tj
+T*
+($stmt->execute\([':saram' => $saram]\);) Tj
+T*
+() Tj
+T*
+(Isso usa prepared statement. O retorno e armazenado em:) Tj
+T*
+() Tj
+T*
+($user_efetivo_data) Tj
+T*
+() Tj
+T*
+(Se existir um usuario com esse SARAM, a senha digitada e comparada) Tj
+T*
+(com password_verify:) Tj
+T*
+() Tj
+T*
+(password_verify\($password, $user_efetivo_data['password']\)) Tj
+T*
+() Tj
+T*
+(O password_verify exige que a senha armazenada seja um hash seguro,) Tj
+T*
+(geralmente criado com password_hash. Hashes nao sao descriptografados;) Tj
+T*
+(eles sao recalculados e comparados de forma segura.) Tj
+T*
+() Tj
+T*
+(Se o usuario nao existir ou a senha estiver incorreta, o codigo prepara) Tj
+T*
+(a mensagem generica:) Tj
+T*
+("SARAM ou Senha incorretos.") Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(6. ETAPA 2: CADASTRO NO SISTEMA DE EQUIPAMENTOS) Tj
+T*
+(==================================================) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 3 de 9) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1808 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+() Tj
+T*
+(A primeira verificacao confirma apenas que a pessoa existe no banco) Tj
+T*
+(efetivo e sabe a senha. Em seguida, login.php verifica o cadastro no) Tj
+T*
+(banco controle_ti:) Tj
+T*
+() Tj
+T*
+(SELECT u.id_usuario, u.nome_guerra, p.permissao) Tj
+T*
+(FROM Usuario u) Tj
+T*
+(LEFT JOIN Permissao p ON p.id_permissao = u.id_permissao) Tj
+T*
+(WHERE u.id_usuario = :id_usuario) Tj
+T*
+(LIMIT 1) Tj
+T*
+() Tj
+T*
+(O id_usuario usado vem do campo saram retornado pelo banco efetivo:) Tj
+T*
+() Tj
+T*
+($id_usuario = $user_efetivo_data['saram'];) Tj
+T*
+() Tj
+T*
+(Portanto, o SARAM deve coincidir com Usuario.id_usuario no banco TI.) Tj
+T*
+() Tj
+T*
+(Se o usuario nao existir no controle_ti, aparece:) Tj
+T*
+("O usuario nao esta cadastrado no sistema de Equipamentos de TI.") Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(7. NORMALIZACAO E VALIDACAO DO PERFIL) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(Se o usuario existir no banco TI, o codigo obtem:) Tj
+T*
+(- id_usuario) Tj
+T*
+(- nome_guerra) Tj
+T*
+(- permissao) Tj
+T*
+() Tj
+T*
+(A permissao e processada pela funcao normalizar_perfil\(\), definida em) Tj
+T*
+(config/auth.php. Essa funcao:) Tj
+T*
+(- transforma o texto em minusculas;) Tj
+T*
+(- remove acentos;) Tj
+T*
+(- remove caracteres que nao sejam letras ou numeros;) Tj
+T*
+(- aceita administrador ou admin;) Tj
+T*
+(- aceita tecnico;) Tj
+T*
+(- aceita usuario.) Tj
+T*
+() Tj
+T*
+(Exemplo:) Tj
+T*
+("Administrador" torna-se "administrador".) Tj
+T*
+("Técnico" torna-se "tecnico".) Tj
+T*
+() Tj
+T*
+(Qualquer perfil nao reconhecido gera:) Tj
+T*
+("O usuario nao possui um perfil de acesso valido.") Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 4 de 9) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1540 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+(8. CRIACAO DA SESSAO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(Em caso de sucesso, o codigo executa:) Tj
+T*
+() Tj
+T*
+(session_regenerate_id\(true\);) Tj
+T*
+() Tj
+T*
+(Essa operacao muda o identificador da sessao atual. true invalida o) Tj
+T*
+(arquivo da sessao antiga, reduzindo o risco de fixacao de sessao.) Tj
+T*
+() Tj
+T*
+(Sao criadas as variaveis:) Tj
+T*
+(- $_SESSION['usuario_logado'] = true) Tj
+T*
+(- $_SESSION['usuario_id']) Tj
+T*
+(- $_SESSION['usuario_saram']) Tj
+T*
+(- $_SESSION['usuario_nome']) Tj
+T*
+(- $_SESSION['usuario_permissao']) Tj
+T*
+(- $_SESSION['usuario_perfil']) Tj
+T*
+() Tj
+T*
+(O usuario_perfil normalizado sera usado pelas APIs e pelas paginas) Tj
+T*
+(para decidir quais operacoes podem ser executadas.) Tj
+T*
+() Tj
+T*
+(O usuario entao e enviado para:) Tj
+T*
+() Tj
+T*
+(public/equipamentos.php) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(9. REGISTRO DE AUDITORIA) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(Cada login bem-sucedido tenta registrar um log por meio de:) Tj
+T*
+() Tj
+T*
+(registrar_log_sistema\() Tj
+T*
+(    $pdo_ti,) Tj
+T*
+(    $id_usuario,) Tj
+T*
+(    $nome_guerra,) Tj
+T*
+(    'login',) Tj
+T*
+(    'autenticacao',) Tj
+T*
+(    'sucesso',) Tj
+T*
+(    200,) Tj
+T*
+(    $id_usuario) Tj
+T*
+(\);) Tj
+T*
+() Tj
+T*
+(O login.php registra na tabela LogSistema:) Tj
+T*
+(- usuario;) Tj
+T*
+(- nome de guerra;) Tj
+T*
+(- acao;) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 5 de 9) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1767 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+(- recurso;) Tj
+T*
+(- resultado;) Tj
+T*
+(- codigo HTTP;) Tj
+T*
+(- IP;) Tj
+T*
+(- user-agent;) Tj
+T*
+(- identificador do registro.) Tj
+T*
+() Tj
+T*
+(A falha na auditoria nao impede o login. Ela apenas grava uma) Tj
+T*
+(mensagem em error_log.) Tj
+T*
+() Tj
+T*
+(Quando o usuario tenta fazer login e ocorre erro, o POST gera um) Tj
+T*
+(segundo registro de auditoria:) Tj
+T*
+(- acao: login;) Tj
+T*
+(- recurso: autenticacao;) Tj
+T*
+(- resultado: falha;) Tj
+T*
+(- codigo: 401.) Tj
+T*
+() Tj
+T*
+(O usuario_id e o nome ficam nulos. O SARAM pode ser registrado, limitado) Tj
+T*
+(a 64 caracteres, como identificador de registro.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(10. TRATAMENTO DE ERROS) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(Um erro PDO gera apenas uma mensagem ao usuario:) Tj
+T*
+() Tj
+T*
+("Nao foi possivel concluir o acesso.) Tj
+T*
+(Tente novamente mais tarde.") Tj
+T*
+() Tj
+T*
+(O detalhe real e registrado em error_log e nao e exibido na tela.) Tj
+T*
+(Isso evita revelar estrutura do banco ou credenciais.) Tj
+T*
+() Tj
+T*
+(O codigo distingue alguns erros funcionais:) Tj
+T*
+(- campos vazios;) Tj
+T*
+(- senha ou SARAM invalidos;) Tj
+T*
+(- usuario sem cadastro no sistema TI;) Tj
+T*
+(- perfil invalido;) Tj
+T*
+(- falha de banco ou processamento.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(11. INTERFACE HTML) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(A parte inferior do arquivo monta o formulario. Nao ha redirecionamento) Tj
+T*
+(automatico para o formulario: o proprio arquivo HTML aparece quando) Tj
+T*
+(nenhum login de sucesso ocorreu.) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 6 de 9) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2013 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+() Tj
+T*
+(Caracteristicas:) Tj
+T*
+(- lang="pt-BR";) Tj
+T*
+(- campo SARAM com autocomplete="username";) Tj
+T*
+(- campo senha com autocomplete="current-password";) Tj
+T*
+(- validacao required no navegador;) Tj
+T*
+(- mensagem de erro com role="alert";) Tj
+T*
+(- escapamento de erro com htmlspecialchars;) Tj
+T*
+(- botao "Mostrar/Ocultar" implementado em JavaScript.) Tj
+T*
+() Tj
+T*
+(O erro mostrado ao navegador usa htmlspecialchars, impedindo que o texto) Tj
+T*
+(seja interpretado como HTML por um usuario mal-intencionado.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(12. FLUXO RESUMIDO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(1. Usuario abre login.php.) Tj
+T*
+(2. auth.php inicia a sessao.) Tj
+T*
+(3. conexao.php conecta aos dois bancos.) Tj
+T*
+(4. Usuario envia SARAM e senha por POST.) Tj
+T*
+(5. Campos vazios recebem a mensagem de preenchimento.) Tj
+T*
+(6. Banco efetivo busca o SARAM.) Tj
+T*
+(7. password_verify confirma a senha.) Tj
+T*
+(8. Banco controle_ti busca o usuario e sua permissao.) Tj
+T*
+(9. perfil normalizado e validado.) Tj
+T*
+(10. Sessao PHP e recriada e preenchida.) Tj
+T*
+(11. Login e registrado na auditoria.) Tj
+T*
+(12. Usuario e redirecionado para equipamentos.php.) Tj
+T*
+(13. Falhas de login sao registradas e exibidas de forma segura.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(13. CONTROLE DE ACESSO APOS LOGIN) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(auth.php protege paginas que nao sejam APIs:) Tj
+T*
+(- exige usuario_logado igual a true;) Tj
+T*
+(- exige perfil administrador, tecnico ou usuario;) Tj
+T*
+(- redireciona para login.php quando nao houver sessao.) Tj
+T*
+() Tj
+T*
+(Para APIs, exigir_acesso_api\(\) verifica:) Tj
+T*
+(- sessao ativa;) Tj
+T*
+(- perfil valido;) Tj
+T*
+(- operacoes permitidas por perfil e metodo HTTP.) Tj
+T*
+() Tj
+T*
+(Exemplos:) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 7 de 9) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2050 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+(- administrador pode usar todas as operacoes;) Tj
+T*
+(- usuario pode consultar dados por GET;) Tj
+T*
+(- tecnico pode inserir manutencoes e descartes;) Tj
+T*
+(- a maioria dos POST, PUT e DELETE nao e permitida aos perfis menores.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(14. JWT X SESSAO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(O projeto possui jwt_helper.php, mas login.php nao cria ou devolve JWT.) Tj
+T*
+() Tj
+T*
+(No fluxo atual:) Tj
+T*
+(- a autenticacao cria uma sessao PHP;) Tj
+T*
+(- o redirecionamento usa essa sessao;) Tj
+T*
+(- auth.php protege paginas e APIs;) Tj
+T*
+(- nenhuma API do login envia Authorization: Bearer.) Tj
+T*
+() Tj
+T*
+(Se o projeto precisar de autenticacao baseada em token, o fluxo devera) Tj
+T*
+(ser alterado deliberadamente para criar o JWT em login.php ou em um) Tj
+T*
+(endpoint dedicado e validar o token nas APIs.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(15. PONTOS DE ATENCAO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(1. Hash da senha) Tj
+T*
+(O password_verify exige senha armazenada em hash. Senha em texto puro) Tj
+T*
+(nao sera aceita pela implementacao atual.) Tj
+T*
+() Tj
+T*
+(2. Consistencia dos SARAM) Tj
+T*
+(O campo efetivo.saram precisa corresponder a Usuario.id_usuario.) Tj
+T*
+() Tj
+T*
+(3. Permissao) Tj
+T*
+(Se Permissao.permissao estiver vazia ou fora dos valores reconhecidos,) Tj
+T*
+(o acesso sera negado.) Tj
+T*
+() Tj
+T*
+(4. Segredo JWT) Tj
+T*
+(Embora o login atual nao use JWT, jwt_helper.php contem uma chave fixa) Tj
+T*
+(no codigo-fonte. Essa chave nao deve ser exposta em producao e deveria) Tj
+T*
+(ser armazenada em variavel de ambiente.) Tj
+T*
+() Tj
+T*
+(5. Credenciais do banco) Tj
+T*
+(conexao.php usa usuario root e senha vazia. Em producao, isso deve ser) Tj
+T*
+(substituido por usuario com privilegios limitados e senha protegida.) Tj
+T*
+() Tj
+T*
+(6. Auditoria) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 8 de 9) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2028 >>
+stream
+BT
+/F1 9 Tf
+1 0 0 1 50 792 Tm
+12 TL
+(Um erro em LogSistema nao bloqueia o login, mas o evento nao sera) Tj
+T*
+(registrado. Isso deve ser monitorado.) Tj
+T*
+() Tj
+T*
+(7. Rate limiting) Tj
+T*
+(Nao existe limite de tentativas por usuario/IP. Para maior seguranca,) Tj
+T*
+(deve-se adicionar bloqueio temporario ou captcha apos falhas repetidas.) Tj
+T*
+() Tj
+T*
+(8. CSRF) Tj
+T*
+(Como o login usa sessao e formulario POST, deve existir protecao CSRF) Tj
+T*
+(em operacoes sensiveis apos autenticacao.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(16. LOGOUT) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(api/logout.php executa:) Tj
+T*
+(- session_start\(\);) Tj
+T*
+(- session_unset\(\);) Tj
+T*
+(- session_destroy\(\);) Tj
+T*
+(- redirecionamento para api/login.php.) Tj
+T*
+() Tj
+T*
+(session_unset remove as variaveis da sessao.) Tj
+T*
+(session_destroy encerra a sessao no servidor.) Tj
+T*
+(O redirecionamento devolve o usuario a tela de login.) Tj
+T*
+() Tj
+T*
+(==================================================) Tj
+T*
+(CONCLUSAO) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(O login.php funciona como ponto central de autenticacao. Ele consulta) Tj
+T*
+(duas fontes: confirma a identidade no banco efetivo e depois verifica) Tj
+T*
+(cadastro e perfil no banco controle_ti.) Tj
+T*
+() Tj
+T*
+(Depois valida a permissao, cria uma sessao segura com session_regenerate_id,) Tj
+T*
+(registra o resultado em auditoria e redireciona o usuario.) Tj
+T*
+() Tj
+T*
+(O fluxo atual nao usa JWT e deve ser compreendido separadamente dos) Tj
+T*
+(dados de sessao do PHP. As principais melhorias recomendadas sao:) Tj
+T*
+(- senha somente em hash;) Tj
+T*
+(- credenciais do banco protegidas;) Tj
+T*
+(- segredo JWT em variavel de ambiente;) Tj
+T*
+(- limite de tentativas;) Tj
+T*
+(- protecao CSRF;) Tj
+T*
+(- monitoramento da auditoria.) Tj
+T*
+() Tj
+T*
+(Documento gerado a partir da leitura do codigo em 08/12/2026.) Tj
+ET
+BT
+/F1 8 Tf
+1 0 0 1 50 35 Tm
+(Pagina 9 de 9) Tj
+ET
+endstream
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000169 00000 n 
+0000000266 00000 n 
+0000000392 00000 n 
+0000002304 00000 n 
+0000002430 00000 n 
+0000004192 00000 n 
+0000004318 00000 n 
+0000006043 00000 n 
+0000006171 00000 n 
+0000008031 00000 n 
+0000008159 00000 n 
+0000009751 00000 n 
+0000009879 00000 n 
+0000011698 00000 n 
+0000011826 00000 n 
+0000013891 00000 n 
+0000014019 00000 n 
+0000016121 00000 n 
+0000016249 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+18329
+%%EOF

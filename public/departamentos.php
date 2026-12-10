@@ -42,7 +42,7 @@
         <div class="form-grid">
             <div class="form-control" style="flex: 1;">
                 <label for="id_depart">Código ID</label>
-                <input type="number" id="id_depart" required readonly data-proximo-id-api="../api/departamentos.php" data-proximo-id-campo="id_depart">
+                <input type="number" id="id_depart" required readonly data-proximo-id-api="../api/proximo_id.php?recurso=departamentos" data-proximo-id-campo="id_depart">
             </div>
             <div class="form-control" style="flex: 2;">
                 <label for="nome">Nome do Departamento</label>
