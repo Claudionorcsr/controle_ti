@@ -17,10 +17,18 @@ switch ($method) {
     case 'GET':
         try {
             // Consulta avançada que agrupa dados do Equipamento, Fornecedor e Categoria
-            $sql = "SELECT e.*, c.nome_cat, f.nome_fornecedor 
+            $sql = "SELECT e.*, c.nome_cat, f.nome_fornecedor,
+                           sd.nome AS localizacao
                     FROM Equipamento e
                     LEFT JOIN Categoria c ON e.id_cat = c.id_categoria
                     LEFT JOIN Fornecedor f ON e.id_fornecedor = f.id_fornecedor
+                    LEFT JOIN SubDepartamento sd ON sd.id_subdepart = (
+                        SELECT h.id_subdepart
+                        FROM Historico_status h
+                        WHERE h.id_equipamento = e.id_equip
+                        ORDER BY h.data_alter DESC, h.id_historico DESC
+                        LIMIT 1
+                    )
                     WHERE e.ativo = 1
                     ORDER BY e.id_equip DESC";
             $stmt = $pdo_ti->query($sql);

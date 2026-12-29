@@ -82,6 +82,7 @@ function exigir_acesso_api($recurso, $metodo)
     if (
         $recurso !== 'log_acesso'
         && in_array($metodo, ['POST', 'PUT', 'DELETE'], true)
+        && !($recurso === 'usuarios' && $metodo === 'DELETE')
     ) {
         $camposId = [
             'categorias' => 'id_categoria',

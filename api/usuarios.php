@@ -2,7 +2,7 @@
 require_once '../config/auth.php';
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
 require_once '../config/conexao.php';
@@ -104,27 +104,9 @@ switch ($method) {
         break;
 
 
-	case 'DELETE':
-        // Pega o ID enviado pela URL (ex: api/usuarios.php?id=1)
-        $id = $_GET['id'] ?? null;
-        
-        if (empty($id)) {
-            http_response_code(400);
-            echo json_encode(["mensagem" => "ID do Usuário não fornecido."]);
-            break;
-        }
-        
-        try {
-            $sql = "DELETE FROM Usuario WHERE id_usuario = :id";
-            $stmt = $pdo_ti->prepare($sql);
-            $stmt->execute([':id' => $id]);
-            
-            http_response_code(200);
-            echo json_encode(["mensagem" => "Usuário removido com sucesso!"]);
-        } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Não é possível excluir. Verifique se existem equipamentos vinculados a este Usuário."]);
-        }
+    case 'DELETE':
+        http_response_code(405);
+        echo json_encode(["erro" => "Usuários não podem ser excluídos para preservar o rastreio."]);
         break;
 
     case 'OPTIONS':

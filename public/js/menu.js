@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			<li><a href="manutencoes.php" id="nav-manutencoes">🔧 Manutenções</a></li>
 			<li><a href="historicos.php" id="nav-historicos">🕒 Histórico / Logs</a></li>
 			<li><a href="descartes.php" id="nav-descartes">🗑️ Descartes / Baixas</a></li>
+            <li><a href="relatorios.php" id="nav-relatorios">🖨️ Relatórios</a></li>
             <li><a href="categorias.php" id="nav-categorias">🏷️ Categorias</a></li>
             <li><a href="fornecedores.php" id="nav-fornecedores">🏢 Fornecedores</a></li>
 			<li><a href="permissoes.php" id="nav-permissoes">🔑 Permissões</a></li>

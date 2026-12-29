@@ -186,12 +186,7 @@ $subdeparta = $stmt1->fetchAll(PDO::FETCH_ASSOC);
                 editar.className = 'btn-edit';
                 editar.textContent = 'Alterar';
                 editar.addEventListener('click', () => abrirModalEditar(u));
-                const excluir = document.createElement('button');
-                excluir.type = 'button';
-                excluir.className = 'btn-delete';
-                excluir.textContent = 'Excluir';
-                excluir.addEventListener('click', () => excluirUsuario(u.id_usuario));
-                acoes.append(editar, excluir);
+                acoes.append(editar);
                 tr.append(id, nome, subdepartamento, permissao, acoes);
                 tbody.appendChild(tr);
             });
@@ -218,24 +213,7 @@ $subdeparta = $stmt1->fetchAll(PDO::FETCH_ASSOC);
         }
     });
 
-    // 3. EXCLUIR REGISTRO (DELETE)
-    async function excluirUsuario(id) {
-        if (confirm(`Tem certeza que deseja excluir o usuário ID ${id}?`)) {
-            try {
-                const resposta = await fetch(`${API_URL}?id=${id}`, { method: 'DELETE' });
-                const resultado = await resposta.json();
-                
-                if(resposta.ok) {
-                    exibirMensagem(resultado.mensagem, 'success');
-                    carregarUsuarios();
-                } else {
-                    exibirMensagem(resultado.mensagem || resultado.erro, 'danger');
-                }
-            } catch (e) { exibirMensagem('Erro de conexão.', 'danger'); }
-        }
-    }
-
-    // 4. FUNÇÕES DO MODAL (PUT)
+    // 3. FUNÇÕES DO MODAL (PUT)
     function abrirModalEditar(usuario) {
         document.getElementById('edit_id').value = usuario.id_usuario;
         document.getElementById('edit_nome').value = usuario.nome_guerra || '';
