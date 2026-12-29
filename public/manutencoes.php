@@ -590,7 +590,6 @@
             document.getElementById('tituloFormulario').textContent = 'Registrar Manutenção';
             document.getElementById('btnSalvarManutencao').textContent = 'Salvar Manutenção';
             atualizarCampoGarantia();
-            carregarProximoId(document.getElementById('id_manutencao'));
             await carregarManutencoes();
         } catch (erro) {
             exibirMensagem(`Erro ao salvar manutenção: ${erro.message}`, 'danger');

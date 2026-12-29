@@ -115,6 +115,10 @@
             const resposta = await fetch('../api/equipamentos.php');
             const dados = await resposta.json();
             const select = document.getElementById('id_equipamento');
+            select.innerHTML = '<option value="">Selecione...</option>';
+            if (!resposta.ok) {
+                throw new Error(dados.erro || 'Não foi possível carregar os equipamentos ativos.');
+            }
             dados.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id_equip;
@@ -200,6 +204,7 @@
             if (resposta.ok) {
                 exibirMensagem(resultado.mensagem, 'success');
                 document.getElementById('formDescarte').reset();
+                await carregarEquipamentos();
                 carregarDescartes();
             } else {
                 exibirMensagem(resultado.mensagem || resultado.erro, 'danger');

@@ -37,6 +37,23 @@ switch ($method) {
         }
         
         try {
+            $pdo_ti->beginTransaction();
+
+            $sqlEquipamento = "SELECT id_equip
+                               FROM Equipamento
+                               WHERE id_equip = :id_equipamento AND ativo = 1
+                               FOR UPDATE";
+            $stmtEquipamento = $pdo_ti->prepare($sqlEquipamento);
+            $stmtEquipamento->execute([
+                ':id_equipamento' => $dados['id_equipamento']
+            ]);
+            if (!$stmtEquipamento->fetch()) {
+                $pdo_ti->rollBack();
+                http_response_code(409);
+                echo json_encode(["mensagem" => "O equipamento não está ativo ou já foi baixado por descarte."]);
+                break;
+            }
+
             $sql = "INSERT INTO Descarte (id_descarte, id_equipamento, data_descarte, tipo_descarte, sanitizacao, destino_descarte, documento) 
                     VALUES (:id_descarte, :id_equipamento, :data_descarte, :tipo_descarte, :sanitizacao, :destino_descarte, :documento)";
             
@@ -50,10 +67,23 @@ switch ($method) {
                 ':destino_descarte'  => !empty($dados['destino_descarte']) ? $dados['destino_descarte'] : null,
                 ':documento'         => !empty($dados['documento']) ? $dados['documento'] : null
             ]);
+
+            $sqlBaixa = "UPDATE Equipamento
+                         SET ativo = 0
+                         WHERE id_equip = :id_equipamento";
+            $stmtBaixa = $pdo_ti->prepare($sqlBaixa);
+            $stmtBaixa->execute([
+                ':id_equipamento' => $dados['id_equipamento']
+            ]);
+
+            $pdo_ti->commit();
             
             http_response_code(201);
             echo json_encode(["mensagem" => "Baixa por descarte realizada com sucesso!"]);
         } catch (\Exception $e) {
+            if ($pdo_ti->inTransaction()) {
+                $pdo_ti->rollBack();
+            }
             responder_erro_api($e, 'API descartes POST', 'Não foi possível registrar o descarte.');
         }
         break;

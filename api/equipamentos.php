@@ -3,7 +3,7 @@ require_once '../config/auth.php';
 
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
 require_once '../config/conexao.php';
@@ -21,6 +21,7 @@ switch ($method) {
                     FROM Equipamento e
                     LEFT JOIN Categoria c ON e.id_cat = c.id_categoria
                     LEFT JOIN Fornecedor f ON e.id_fornecedor = f.id_fornecedor
+                    WHERE e.ativo = 1
                     ORDER BY e.id_equip DESC";
             $stmt = $pdo_ti->query($sql);
             echo json_encode($stmt->fetchAll());
@@ -97,30 +98,6 @@ switch ($method) {
             responder_erro_api($e, 'API equipamentos PUT', 'Não foi possível atualizar o equipamento.');
         }
         break;
-
-    // ----------------------------------------------------
-    // EXCLUIR REGISTRO DE EQUIPAMENTO (DELETE)
-    // ----------------------------------------------------
-    case 'DELETE':
-        $id = $_GET['id'] ?? null;
-        if (empty($id)) {
-            http_response_code(400);
-            echo json_encode(["mensagem" => "ID do equipamento não fornecido."]);
-            break;
-        }
-        try {
-            $sql = "DELETE FROM Equipamento WHERE id_equip = :id";
-            $stmt = $pdo_ti->prepare($sql);
-            $stmt->execute([':id' => $id]);
-            http_response_code(200);
-            echo json_encode(["mensagem" => "Equipamento removido do inventário."]);
-        } catch (\Exception $e) {
-            http_response_code(500);
-            echo json_encode(["erro" => "Não é possível excluir. Verifique se existem logs de histórico ou manutenções vinculados a este equipamento."]);
-        }
-        break;
-		
-
 
     case 'OPTIONS':
         http_response_code(200);

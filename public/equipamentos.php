@@ -361,12 +361,7 @@ require_once '../config/auth.php';
                 editar.className = 'btn-edit';
                 editar.textContent = 'Alterar';
                 editar.addEventListener('click', () => abrirModalEditar(e));
-                const excluir = document.createElement('button');
-                excluir.type = 'button';
-                excluir.className = 'btn-delete';
-                excluir.textContent = 'Excluir';
-                excluir.addEventListener('click', () => excluirEquipamento(e.id_equip));
-                acoes.append(editar, excluir);
+                acoes.append(editar);
                 tr.appendChild(acoes);
                 tbody.appendChild(tr);
             });
@@ -453,24 +448,6 @@ require_once '../config/auth.php';
             exibirMensagem(erro.message || 'Falha ao atualizar equipamento.', 'danger');
         }
     });
-
-    async function excluirEquipamento(id) {
-        if (!confirm(`Remover definitivamente o equipamento ID ${id}?`)) {
-            return;
-        }
-
-        try {
-            const resposta = await fetch(`${API_URL}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
-            const resultado = await resposta.json();
-            if (!resposta.ok) {
-                throw new Error(resultado.mensagem || resultado.erro || 'Erro ao excluir equipamento.');
-            }
-            exibirMensagem(resultado.mensagem, 'success');
-            await carregarEquipamentos();
-        } catch (erro) {
-            exibirMensagem(erro.message || 'Falha ao excluir equipamento.', 'danger');
-        }
-    }
 
     function exibirMensagem(texto, tipo) {
         const msgDiv = document.getElementById('mensagem');

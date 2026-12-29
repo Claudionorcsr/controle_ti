@@ -28,6 +28,26 @@ document.addEventListener('submit', (event) => {
     });
 }, true);
 
+document.addEventListener('reset', (event) => {
+    if (document.body.classList.contains('somente-leitura')) {
+        return;
+    }
+
+    const formulario = event.target;
+    if (!(formulario instanceof HTMLFormElement)) {
+        return;
+    }
+
+    const campos = formulario.querySelectorAll('[data-proximo-id-api][data-proximo-id-campo]');
+    if (campos.length === 0) {
+        return;
+    }
+
+    window.setTimeout(() => {
+        campos.forEach((campo) => carregarProximoId(campo));
+    }, 0);
+});
+
 async function carregarProximoId(campo) {
     campo.readOnly = true;
     campo.setAttribute('aria-readonly', 'true');

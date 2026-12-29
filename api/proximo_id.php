@@ -23,7 +23,7 @@ if ($method !== 'GET') {
 }
 
 $recurso = $_GET['recurso'] ?? '';
-$mapa = mapa_sequencias_id();
+$mapa = mapa_recursos_id();
 if (!is_string($recurso) || !isset($mapa[$recurso])) {
     http_response_code(400);
     echo json_encode(['erro' => 'Recurso inválido para geração de ID.']);
@@ -39,21 +39,10 @@ if ($perfil !== 'administrador' && !($perfil === 'tecnico' && in_array($recurso,
 }
 
 try {
-    if ($recurso === 'manutencoes') {
-        [$tabela, $campoId] = $mapa[$recurso];
-        $sql = sprintf(
-            'SELECT COALESCE(MAX(CAST(`%s` AS UNSIGNED)), 0) + 1 FROM `%s`',
-            $campoId,
-            $tabela
-        );
-        $id = (int) $pdo_ti->query($sql)->fetchColumn();
-    } else {
-        $id = reservar_proximo_id($pdo_ti, $recurso);
-    }
-
+    $id = obter_proximo_id($pdo_ti, $recurso);
     echo json_encode([[$mapa[$recurso][1] => $id]]);
 } catch (Throwable $erro) {
-    error_log('Falha ao reservar próximo ID (' . $recurso . '): ' . $erro->getMessage());
+    error_log('Falha ao consultar próximo ID (' . $recurso . '): ' . $erro->getMessage());
     http_response_code(500);
     echo json_encode(['erro' => 'Não foi possível gerar o próximo código.']);
 }
